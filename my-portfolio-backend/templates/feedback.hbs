@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Portfolio Message</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: #0a0a0a;
+      color: #e5e5e5;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      background-color: #111111;
+      border-radius: 16px;
+      border: 1px solid #222222;
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      padding: 28px 32px;
+      border-bottom: 1px solid #222222;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #67f6ff;
+    }
+    .header p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #888;
+    }
+    .content {
+      padding: 32px;
+    }
+    .field {
+      margin-bottom: 22px;
+    }
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #888;
+      margin-bottom: 6px;
+      display: block;
+      font-weight: 500;
+    }
+    .value {
+      font-size: 15px;
+      color: #f1f1f1;
+      line-height: 1.6;
+      background-color: #1a1a1a;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid #222;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .message-box .value {
+      min-height: 120px;
+    }
+    .meta {
+      font-size: 13px;
+      color: #666;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #222;
+    }
+    .footer {
+      background-color: #0a0a0a;
+      padding: 18px 32px;
+      font-size: 12px;
+      color: #555;
+      text-align: center;
+      border-top: 1px solid #222;
+    }
+    .reply-hint {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #67f6ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📩 New Message from Portfolio</h1>
+      <p>Someone reached out via your website contact form</p>
+    </div>
+    
+    <div class="content">
+      <div class="field">
+        <span class="label">From</span>
+        <div class="value"><strong>{{name}}</strong> &lt;{{email}}&gt;</div>
+      </div>
+      
+      <div class="field message-box">
+        <span class="label">Message</span>
+        <div class="value">{{message}}</div>
+      </div>
+      
+      <div class="reply-hint">
+        → You can reply directly to this email to respond to {{name}}.
+      </div>
+
+      <div class="meta">
+        Received on {{date}} (IST)
+      </div>
+    </div>
+    
+    <div class="footer">
+      Divyanshu Chauhan Portfolio • Contact Form Notification
+    </div>
+  </div>
+</body>
+</html>

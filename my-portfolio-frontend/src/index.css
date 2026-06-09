@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern portfolio base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: "ss02", "ss03";
+}
+
+/* Nice subtle selection */
+::selection {
+  background-color: #164e63;
+  color: #e0f2fe;
+}
+
+/* Card & interactive polish */
+.card-hover {
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), 
+              box-shadow 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* Global background - subtle graph style like the Hero
+   - Dots matching Hero's pattern (visible but soft)
+   - Very faint lines for light graph paper feel
+   - Enough visibility that you can see the texture ("kuchh dikhna chahiye"), but not distracting from content
+*/
+.bg-graph {
+  background-color: #000000;
+  background-image: 
+    /* Dots like Hero - clearly visible at low opacity */
+    radial-gradient(rgba(31, 41, 55, 0.38) 0.6px, transparent 1px),
+    /* Soft graph lines (horizontal) */
+    linear-gradient(rgba(31, 41, 55, 0.09) 1px, transparent 1px),
+    /* Soft graph lines (vertical) */
+    linear-gradient(90deg, rgba(31, 41, 55, 0.09) 1px, transparent 1px);
+  background-size: 
+    5px 5px,      /* slightly more spacing */
+    60px 60px,    /* larger grid for more spacing */
+    60px 60px;    /* larger grid for more spacing */
+  background-position: 0 0, 0 0, 0 0;
+}
