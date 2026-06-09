@@ -3,14 +3,15 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const userRouter = require('./routes/userRoutes');
 const contactRouter = require('./routes/Contact');
+const reviewRouter = require('./routes/reviewRoutes');
 require('dotenv').config();
 
 const dns = require('dns');
+dns.setDefaultResultOrder('ipv4first');
 dns.setServers([
   '8.8.8.8',
   '1.1.1.1'
 ])
-
 const app = express();
 
 // Middleware
@@ -79,6 +80,7 @@ verifyEmailTransporter();
 // Routes
 app.use("/test", userRouter);
 app.use("/", contactRouter);
+app.use("/reviews", reviewRouter);
 
 // Health check
 app.get("/health", (req, res) => {
