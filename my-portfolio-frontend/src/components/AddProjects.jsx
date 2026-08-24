@@ -37,12 +37,12 @@ const CreateProject = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b1d2a] flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#08090d] flex items-center justify-center p-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-[#112d3c] p-8 rounded-2xl shadow-lg w-full max-w-lg"
+        className="bg-[#0e121a] border border-amber-500/20 p-8 rounded-2xl shadow-2xl w-full max-w-lg"
       >
-        <h2 className="text-2xl font-bold text-cyan-400 mb-6 text-center">
+        <h2 className="text-2xl font-bold bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent mb-6 text-center">
           Create Project 🚀
         </h2>
 
@@ -53,7 +53,7 @@ const CreateProject = () => {
           placeholder="Image URL"
           value={form.image}
           onChange={handleChange}
-          className="w-full p-3 mb-4 rounded-lg bg-[#0b1d2a] text-white border border-cyan-500 focus:outline-none"
+          className="w-full p-3 mb-4 rounded-xl bg-[#131826] text-white border border-gray-700 focus:border-amber-400 focus:outline-none"
         />
 
         {/* Title */}
@@ -63,7 +63,7 @@ const CreateProject = () => {
           placeholder="Project Title"
           value={form.title}
           onChange={handleChange}
-          className="w-full p-3 mb-4 rounded-lg bg-[#0b1d2a] text-white border border-cyan-500"
+          className="w-full p-3 mb-4 rounded-xl bg-[#131826] text-white border border-gray-700 focus:border-amber-400 focus:outline-none"
         />
 
         {/* Description */}
@@ -72,7 +72,7 @@ const CreateProject = () => {
           placeholder="Project Description"
           value={form.description}
           onChange={handleChange}
-          className="w-full p-3 mb-4 rounded-lg bg-[#0b1d2a] text-white border border-cyan-500"
+          className="w-full p-3 mb-4 rounded-xl bg-[#131826] text-white border border-gray-700 focus:border-amber-400 focus:outline-none resize-none"
         />
 
         {/* Tech Stack */}
@@ -83,12 +83,12 @@ const CreateProject = () => {
               value={techInput}
               onChange={(e) => setTechInput(e.target.value)}
               placeholder="Add Tech (React, Node...)"
-              className="flex-1 p-3 rounded-lg bg-[#0b1d2a] text-white border border-cyan-500"
+              className="flex-1 p-3 rounded-xl bg-[#131826] text-white border border-gray-700 focus:border-amber-400 focus:outline-none"
             />
             <button
               type="button"
               onClick={addTech}
-              className="bg-cyan-500 px-4 rounded-lg text-black font-semibold"
+              className="bg-amber-500 hover:bg-amber-400 px-5 rounded-xl text-black font-semibold transition"
             >
               Add
             </button>
@@ -98,7 +98,7 @@ const CreateProject = () => {
             {form.techStack.map((tech, index) => (
               <span
                 key={index}
-                className="bg-cyan-600 px-3 py-1 rounded-full text-sm text-white flex items-center gap-2"
+                className="bg-amber-500/15 border border-amber-500/30 px-3 py-1 rounded-full text-xs text-amber-300 flex items-center gap-2"
               >
                 {tech}
                 <button onClick={() => removeTech(index)}>✕</button>
@@ -114,7 +114,7 @@ const CreateProject = () => {
           placeholder="GitHub URL"
           value={form.GithubUrl}
           onChange={handleChange}
-          className="w-full p-3 mb-4 rounded-lg bg-[#0b1d2a] text-white border border-cyan-500"
+          className="w-full p-3 mb-4 rounded-xl bg-[#131826] text-white border border-gray-700 focus:border-amber-400 focus:outline-none"
         />
 
         {/* Live */}
@@ -124,13 +124,13 @@ const CreateProject = () => {
           placeholder="Live Project URL"
           value={form.Live}
           onChange={handleChange}
-          className="w-full p-3 mb-6 rounded-lg bg-[#0b1d2a] text-white border border-cyan-500"
+          className="w-full p-3 mb-6 rounded-xl bg-[#131826] text-white border border-gray-700 focus:border-amber-400 focus:outline-none"
         />
 
         {/* Submit */}
         <button
           type="submit"
-          className="w-full bg-cyan-500 hover:bg-cyan-400 text-black py-3 rounded-lg font-bold transition"
+          className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black py-3.5 rounded-xl font-bold transition shadow-lg shadow-amber-500/25"
         >
           Create Project
         </button>

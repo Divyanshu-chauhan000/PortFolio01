@@ -68,7 +68,7 @@ const Contact = () => {
   return (
     <section id="contact" className="py-12 sm:py-16 md:py-20 relative">
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[150px] pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[180px] pointer-events-none"></div>
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         {/* Heading */}
@@ -77,7 +77,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-300 bg-clip-text text-transparent mb-4"
           >
             Get In Touch
           </motion.h2>
@@ -89,13 +89,13 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
           {/* Left - Contact Info */}
           <div className="space-y-8">
-            <h3 className="text-2xl font-semibold text-gray-100 mb-6">
-              Let's build something <span className="text-cyan-400">great</span> together
+            <h3 className="text-2xl font-semibold text-white mb-6">
+              Let's build something <span className="text-indigo-400">great</span> together
             </h3>
 
             <div className="space-y-5">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-gray-800 border border-gray-700 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#0e1424] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
                   <FaPhone />
                 </div>
                 <div>
@@ -105,7 +105,7 @@ const Contact = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-gray-800 border border-gray-700 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#0e1424] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
                   <FaEnvelope />
                 </div>
                 <div>
@@ -115,7 +115,7 @@ const Contact = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-gray-800 border border-gray-700 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#0e1424] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
                   <FaMapMarkerAlt />
                 </div>
                 <div>
@@ -126,7 +126,7 @@ const Contact = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-gray-800 border border-gray-700 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#0e1424] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
                   <FaClock />
                 </div>
                 <div>
@@ -145,13 +145,13 @@ const Contact = () => {
 
           {/* Right - Contact Form */}
           <motion.div 
-            className="bg-[#020617] border border-gray-800 rounded-2xl p-6 sm:p-8"
+            className="bg-[#0b0f1a]/95 border border-gray-800/90 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="text-lg font-semibold text-gray-100 mb-6">Send a message</h3>
+            <h3 className="text-lg font-semibold text-white mb-6">Send a message</h3>
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label htmlFor="name" className="text-gray-300 text-sm block mb-2">
@@ -164,7 +164,7 @@ const Contact = () => {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
                   required
-                  className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-500/60 focus:outline-none transition-all"
+                  className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-500/50 focus:outline-none transition-all"
                 />
               </div>
 
@@ -179,7 +179,7 @@ const Contact = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-500/60 focus:outline-none transition-all"
+                  className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-500/50 focus:outline-none transition-all"
                 />
               </div>
 
@@ -194,7 +194,7 @@ const Contact = () => {
                   placeholder="Tell me about your project or opportunity..."
                   required
                   rows={4}
-                  className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-500/60 focus:outline-none transition-all resize-none"
+                  className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-500/50 focus:outline-none transition-all resize-none"
                 />
               </div>
 
@@ -203,7 +203,7 @@ const Contact = () => {
                 disabled={status === "sending"}
                 whileHover={{ scale: status === "sending" ? 1 : 1.005 }}
                 whileTap={{ scale: 0.985 }}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#020617] border border-cyan-500/50 text-cyan-400 font-medium hover:bg-cyan-500/10 hover:border-cyan-400 active:bg-cyan-500/5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 text-white font-semibold shadow-lg shadow-indigo-500/25 hover:from-indigo-400 hover:to-sky-400 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
               >
                 {status === "sending" ? (
                   <>

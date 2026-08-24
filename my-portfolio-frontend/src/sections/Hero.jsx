@@ -1,9 +1,8 @@
-import React, { useState } from 'react'
-import myPic from '../assets/images/myPic.jpeg'
+import React, { useState } from "react";
+import myPic from "../assets/images/myPic.jpeg";
 import { NavLink } from "react-router-dom";
-import { FaInstagram } from "react-icons/fa";
+import { FaInstagram, FaGithub, FaBolt, FaArrowRight, FaShieldAlt } from "react-icons/fa";
 import { CiLinkedin } from "react-icons/ci";
-import { FaGithub } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 const containerVariants = {
@@ -15,7 +14,7 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 22 },
   visible: { 
     opacity: 1, 
     y: 0, 
@@ -23,27 +22,7 @@ const itemVariants = {
   },
 };
 
-const imageVariants = {
-  hidden: { opacity: 0, scale: 0.9, y: 20 },
-  visible: { 
-    opacity: 1, 
-    scale: 1, 
-    y: 0,
-    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } 
-  },
-};
-
-const socialVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: 0.7 + i * 0.08, duration: 0.4 },
-  }),
-};
-
 const Hero = () => {
-  // Mouse reactive movement for profile (cursor move = website movement)
   const [profileOffset, setProfileOffset] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e) => {
@@ -51,213 +30,211 @@ const Hero = () => {
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
-    // Subtle movement (max ~12px) - profile reacts to cursor
-    const offsetX = ((e.clientX - centerX) / rect.width) * 18;
-    const offsetY = ((e.clientY - centerY) / rect.height) * 14;
+    const offsetX = ((e.clientX - centerX) / rect.width) * 14;
+    const offsetY = ((e.clientY - centerY) / rect.height) * 10;
 
     setProfileOffset({ 
-      x: Math.max(Math.min(offsetX, 18), -18), 
-      y: Math.max(Math.min(offsetY, 14), -14) 
+      x: Math.max(Math.min(offsetX, 14), -14), 
+      y: Math.max(Math.min(offsetY, 10), -10) 
     });
   };
 
   const handleMouseLeave = () => {
-    // Smoothly return to center when cursor leaves the area
     setProfileOffset({ x: 0, y: 0 });
   };
+
   return (
-    <section id='home' className='min-h-screen pt-[70px] text-white flex items-center relative overflow-hidden'>
+    <section id="home" className="relative min-h-[92vh] pt-32 pb-20 md:pt-40 md:pb-28 flex items-center overflow-hidden">
+      
+      {/* Executive Aurora Ambient Glows */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[550px] bg-gradient-to-tr from-indigo-600/15 via-sky-500/10 to-transparent rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 -left-20 w-[400px] h-[400px] bg-emerald-500/8 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className='max-w-6xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center py-8 md:py-0 relative z-10'>
-        {/* Left-side content */}
-        <motion.div 
-          className='text-center md:text-left order-2 md:order-1'
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.p 
-            variants={itemVariants} 
-            className='text-sm text-gray-400 mb-3'
-          >
-            Hi, I'm
-          </motion.p>
-
-          <motion.h1 
-            variants={itemVariants} 
-            className='text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-100 mb-2'
-          >
-            Divyanshu <span className='bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent'>Chauhan</span>
-          </motion.h1>
-
-          <motion.p 
-            variants={itemVariants} 
-            className='text-xl sm:text-2xl md:text-3xl text-gray-300 font-medium mb-6'
-          >
-            Full Stack Developer
-          </motion.p>
-
-          <motion.p 
-            variants={itemVariants} 
-            className='text-gray-400 mb-8 max-w-lg mx-auto md:mx-0 text-sm sm:text-base leading-relaxed'
-          >
-            I build complete web applications from beautiful user interfaces to robust backend systems and databases. 
-            Passionate about clean architecture, scalable APIs, and delivering end-to-end digital solutions.
-          </motion.p>
-
-          {/* Buttons */}
+      <div className="max-w-6xl mx-auto px-5 md:px-8 w-full relative z-10">
+        
+        {/* Spacious 2-Column Grid with balanced breathing room */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          {/* Left Column (7 cols): Clean Bio & Executive CTAs */}
           <motion.div 
-            variants={itemVariants}
-            className='flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center md:justify-start'
+            className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
           >
-            <NavLink to="/projects">
-              <motion.button 
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.985 }}
-                className='px-6 sm:px-8 py-3 rounded-xl bg-[#020617] border border-gray-700 text-gray-200 font-medium shadow-lg hover:shadow-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 text-sm sm:text-base'
-              >
-                View Projects
-              </motion.button>
-            </NavLink>
-            <NavLink to="/contact">
-              <motion.button 
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.985 }}
-                className='px-6 sm:px-8 py-3 rounded-xl border border-gray-700 text-gray-300 font-medium hover:bg-gray-800 hover:text-white transition-all duration-300 text-sm sm:text-base'
-              >
-                Contact Me
-              </motion.button>
-            </NavLink>
+            {/* Minimalist Live Status Pill */}
+            <motion.div 
+              variants={itemVariants}
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0d121f]/90 border border-indigo-500/25 text-xs font-mono mb-6 shadow-md"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-gray-200 font-medium">Available for Hire & Contract</span>
+              <span className="text-gray-600">•</span>
+              <span className="text-gray-400">India (IST)</span>
+            </motion.div>
+
+            {/* Main Headline */}
+            <motion.h1 
+              variants={itemVariants} 
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4 leading-[1.15]"
+            >
+              Hi, I'm{" "}
+              <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-300 bg-clip-text text-transparent">
+                Divyanshu Chauhan
+              </span>
+            </motion.h1>
+
+            {/* Subheading Title */}
+            <motion.p 
+              variants={itemVariants} 
+              className="text-xl sm:text-2xl text-gray-300 font-medium mb-6"
+            >
+              Full Stack Engineer & Mobile App Architect
+            </motion.p>
+
+            {/* Clean, readable bio */}
+            <motion.p 
+              variants={itemVariants} 
+              className="text-gray-400 mb-9 max-w-xl mx-auto lg:mx-0 text-base leading-relaxed"
+            >
+              I build scalable, modern web applications and native mobile apps with the MERN stack and React Native. 
+              Focused on clean code, responsive user experiences, and enterprise-ready backend architecture.
+            </motion.p>
+
+            {/* Action Buttons */}
+            <motion.div 
+              variants={itemVariants}
+              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10"
+            >
+              <NavLink to="/projects">
+                <motion.button 
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  whileTap={{ scale: 0.985 }}
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 text-white font-semibold shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:from-indigo-400 hover:to-sky-400 transition-all duration-300 flex items-center justify-center gap-2.5 text-sm sm:text-base"
+                >
+                  View Featured Projects <FaArrowRight className="text-xs" />
+                </motion.button>
+              </NavLink>
+              <NavLink to="/contact">
+                <motion.button 
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  whileTap={{ scale: 0.985 }}
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#0e1322]/80 border border-gray-700/80 text-gray-200 font-semibold hover:bg-gray-800/60 hover:border-indigo-400/50 hover:text-white transition-all duration-300 text-sm sm:text-base"
+                >
+                  Contact Me
+                </motion.button>
+              </NavLink>
+            </motion.div>
+
+            {/* Social Icons */}
+            <motion.div 
+              variants={itemVariants}
+              className="flex items-center gap-3 justify-center lg:justify-start text-lg"
+            >
+              <span className="text-xs uppercase font-mono tracking-widest text-gray-500 mr-2">Connect:</span>
+              {[
+                { icon: <FaInstagram />, href: "https://www.instagram.com/chauhan_divyanshu_000_/", name: "Instagram" },
+                { icon: <CiLinkedin />, href: "https://www.linkedin.com/in/divyanshu-chauhan-bb08a3291/", name: "LinkedIn" },
+                { icon: <FaGithub />, href: "https://github.com/Divyanshu-chauhan000", name: "GitHub" },
+              ].map((social, index) => (
+                <motion.a
+                  key={index}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -3, scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-10 h-10 flex items-center justify-center rounded-xl bg-[#0e1322] border border-gray-800 text-gray-400 hover:text-indigo-400 hover:border-indigo-500/40 transition-all duration-200"
+                  title={social.name}
+                >
+                  {social.icon}
+                </motion.a>
+              ))}
+            </motion.div>
           </motion.div>
 
-          {/* Social media icons */}
-          <div className='flex gap-4 mt-8 text-lg justify-center md:justify-start'>
-            {[
-              { icon: <FaInstagram />, href: "https://www.instagram.com/chauhan_divyanshu_000_/", hover: "hover:text-pink-400 hover:border-pink-400/50" },
-              { icon: <CiLinkedin />, href: "https://www.linkedin.com/in/divyanshu-chauhan-bb08a3291/", hover: "hover:text-blue-400 hover:border-blue-400/50" },
-              { icon: <FaGithub />, href: "https://github.com/Divyanshu-chauhan000", hover: "hover:text-white hover:border-white/50" },
-            ].map((social, index) => (
-              <motion.a
-                key={index}
-                href={social.href}
-                target='_blank'
-                rel='noopener noreferrer'
-                custom={index}
-                variants={socialVariants}
-                initial="hidden"
-                animate="visible"
-                whileHover={{ y: -3, scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className={`w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 border border-gray-700 text-gray-400 ${social.hover} transition-all duration-300`}
-              >
-                {social.icon}
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Right-side container - Profile with expanding rings + cursor reactive movement */}
-        <div 
-          className='flex justify-center relative order-1 md:order-2'
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
+          {/* Right Column (5 cols): Spacious Glowing Avatar Showcase */}
           <div 
-            className="relative flex items-center justify-center"
-            style={{
-              transform: `translate(${profileOffset.x}px, ${profileOffset.y}px)`,
-              transition: 'transform 0.1s ease-out',
-            }}
+            className="lg:col-span-5 flex justify-center relative order-1 lg:order-2 py-4"
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
           >
-            {/* Expanding rings - light colors (reverted) with scale animation */}
-            <motion.div
-              className="absolute rounded-full border-2 border-cyan-400/35 pointer-events-none"
-              style={{ width: 340, height: 340 }}
-              animate={{ 
-                scale: [1, 2.15], 
-                opacity: [0.5, 0] 
+            <div 
+              className="relative flex items-center justify-center"
+              style={{
+                transform: `translate(${profileOffset.x}px, ${profileOffset.y}px)`,
+                transition: 'transform 0.15s ease-out',
               }}
-              transition={{ 
-                duration: 3.1, 
-                repeat: Infinity, 
-                ease: "easeOut" 
-              }}
-            />
-            <motion.div
-              className="absolute rounded-full border-2 border-cyan-400/25 pointer-events-none shadow-[0_0_30px_rgba(103,232,249,0.15)]"
-              style={{ width: 400, height: 400 }}
-              animate={{ 
-                scale: [1, 2.35], 
-                opacity: [0.38, 0] 
-              }}
-              transition={{ 
-                duration: 3.7, 
-                repeat: Infinity, 
-                delay: 0.75, 
-                ease: "easeOut" 
-              }}
-            />
-            <motion.div
-              className="absolute rounded-full border border-cyan-300/20 pointer-events-none"
-              style={{ width: 470, height: 470 }}
-              animate={{ 
-                scale: [1, 2.6], 
-                opacity: [0.3, 0] 
-              }}
-              transition={{ 
-                duration: 4.3, 
-                repeat: Infinity, 
-                delay: 1.55, 
-                ease: "easeOut" 
-              }}
-            />
-
-            {/* Main profile container */}
-            <motion.div 
-              className='relative z-10 w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 p-1 shadow-2xl shadow-cyan-500/10'
-              variants={imageVariants}
-              initial="hidden"
-              animate="visible"
-              whileHover={{ scale: 1.03 }}
-              transition={{ type: "spring", stiffness: 180, damping: 22 }}
             >
-              {/* Subtle continuous breathing on the photo itself */}
+              {/* Soft Pulsing Ambient Rings */}
               <motion.div
-                className="w-full h-full rounded-full overflow-hidden"
-                animate={{ scale: [1, 1.012, 1] }}
-                transition={{ 
-                  duration: 5.5, 
-                  repeat: Infinity, 
-                  ease: "easeInOut" 
-                }}
+                className="absolute rounded-full border border-indigo-500/25 pointer-events-none"
+                style={{ width: 330, height: 330 }}
+                animate={{ scale: [1, 2.05], opacity: [0.35, 0] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: "easeOut" }}
+              />
+              <motion.div
+                className="absolute rounded-full border border-sky-500/15 pointer-events-none"
+                style={{ width: 400, height: 400 }}
+                animate={{ scale: [1, 2.25], opacity: [0.25, 0] }}
+                transition={{ duration: 4.2, repeat: Infinity, delay: 0.9, ease: "easeOut" }}
+              />
+
+              {/* Main Avatar Showcase */}
+              <motion.div 
+                className="relative z-10 w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full bg-gradient-to-br from-indigo-500/20 via-[#0d121f] to-sky-500/20 border-2 border-indigo-500/40 p-2.5 shadow-2xl shadow-indigo-500/20"
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8 }}
+                whileHover={{ scale: 1.02 }}
               >
-                <img 
-                  className='w-full h-full rounded-full object-cover' 
-                  src={myPic} 
-                  alt="Divyanshu profile" 
-                />
+                <div className="w-full h-full rounded-full overflow-hidden">
+                  <img 
+                    className="w-full h-full rounded-full object-cover" 
+                    src={myPic} 
+                    alt="Divyanshu profile" 
+                  />
+                </div>
               </motion.div>
-            </motion.div>
+
+              {/* Floating Stat Pill 1: Top Left */}
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-3 -left-6 sm:-left-10 z-20 px-4 py-2 rounded-xl bg-[#0e1424]/95 border border-indigo-500/30 backdrop-blur-md flex items-center gap-2.5 shadow-xl shadow-black/50"
+              >
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-400 text-sm">
+                  <FaBolt />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-white font-mono">10+ Projects</div>
+                  <div className="text-[10px] text-gray-400">Production Ready</div>
+                </div>
+              </motion.div>
+
+              {/* Floating Stat Pill 2: Bottom Right */}
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="absolute -bottom-3 -right-4 sm:-right-8 z-20 px-4 py-2 rounded-xl bg-[#0e1424]/95 border border-sky-500/30 backdrop-blur-md flex items-center gap-2.5 shadow-xl shadow-black/50"
+              >
+                <div className="w-8 h-8 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-400 text-sm">
+                  <FaShieldAlt />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-white font-mono">Full Stack</div>
+                  <div className="text-[10px] text-gray-400">MERN & Native</div>
+                </div>
+              </motion.div>
+
+            </div>
           </div>
+
         </div>
+
       </div>
-
-      {/* Subtle scroll indicator - modern touch */}
-      <motion.div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-1 text-gray-500 text-xs tracking-[2px]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6 }}
-      >
-        SCROLL TO EXPLORE
-        <motion.div 
-          className="w-px h-8 bg-gradient-to-b from-gray-600 to-transparent"
-          animate={{ height: [24, 40, 24] }}
-          transition={{ duration: 1.8, repeat: Infinity }}
-        />
-      </motion.div>
     </section>
-  )
-}
+  );
+};
 
-export default Hero
+export default Hero;

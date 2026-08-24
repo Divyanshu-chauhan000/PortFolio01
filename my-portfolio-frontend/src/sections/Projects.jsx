@@ -1,6 +1,7 @@
 import React from "react";
 import { FiExternalLink } from "react-icons/fi";
 import { motion } from "framer-motion";
+import SpotlightCard from "../components/SpotlightCard";
 
 import recipeApp from '../assets/images/recipeFrame.png'
 import guruAi from '../assets/images/guruAI.jpg'
@@ -56,78 +57,87 @@ const appProjects = [
 
 const ProjectCard = ({ project, index }) => (
   <motion.div 
-    className="group bg-gray-900/90 backdrop-blur-sm rounded-2xl border border-gray-800 overflow-hidden hover:border-cyan-500/30 transition-all duration-300 shadow-xl shadow-black/30"
     initial={{ opacity: 0, y: 40 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-60px" }}
     transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3) }}
     whileHover={{ y: -8 }}
+    className="h-full"
   >
-    <div className="h-40 md:h-48 overflow-hidden relative">
-      <img 
-        src={project.image} 
-        alt={project.title}
-        className="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.08]" 
-      />
-      {/* Subtle overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-60 group-hover:opacity-40 transition" />
-    </div>
+    <SpotlightCard className="group h-full flex flex-col justify-between overflow-hidden shadow-2xl shadow-black/40">
+      <div>
+        <div className="h-44 md:h-48 overflow-hidden relative">
+          <img 
+            src={project.image} 
+            alt={project.title}
+            className="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.07]" 
+          />
+          {/* Subtle warm overlay on hover */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-transparent to-transparent opacity-80 group-hover:opacity-40 transition" />
+        </div>
 
-    <div className="p-5">
-      <h3 className="text-gray-100 font-semibold text-[15px] md:text-base mb-2 tracking-tight">{project.title}</h3>
-      <p className="text-gray-400 text-[13px] md:text-sm leading-relaxed mb-4 line-clamp-3">{project.description}</p>
+        <div className="p-5">
+          <h3 className="text-white font-semibold text-[15px] md:text-base mb-2 tracking-tight group-hover:text-indigo-300 transition-colors">{project.title}</h3>
+          <p className="text-gray-400 text-[13px] md:text-sm leading-relaxed mb-4 line-clamp-3">{project.description}</p>
 
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {project.tech.map((t, i) => (
-          <span key={i} className="text-[10px] md:text-xs px-2.5 py-0.5 rounded-full bg-gray-800 text-gray-400 border border-gray-700/60">
-            {t}
-          </span>
-        ))}
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {project.tech.map((t, i) => (
+              <span key={i} className="text-[10px] md:text-xs px-2.5 py-0.5 rounded-full bg-[#111827] text-indigo-300/90 border border-indigo-500/20 font-mono">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
-        {project.link && (
-          <a href={project.link} target="_blank" rel="noopener noreferrer"
-            className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-colors">
-            Demo <FiExternalLink size={12}/>
+      <div className="p-5 pt-0">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] pt-3 border-t border-gray-800/70">
+          {project.link && (
+            <a href={project.link} target="_blank" rel="noopener noreferrer"
+              className="text-indigo-400 hover:text-sky-300 flex items-center gap-1 font-medium transition-colors">
+              Demo <FiExternalLink size={12}/>
+            </a>
+          )}
+          {project.apk && (
+            <a href={project.apk} target="_blank" rel="noopener noreferrer"
+              className="text-indigo-400 hover:text-sky-300 flex items-center gap-1 font-medium transition-colors">
+              APK <FiExternalLink size={12}/>
+            </a>
+          )}
+          <a href={project.github} target="_blank" rel="noopener noreferrer"
+            className="text-gray-400 hover:text-gray-200 flex items-center gap-1 transition-colors">
+            GitHub <FiExternalLink size={12}/>
           </a>
-        )}
-        {project.apk && (
-          <a href={project.apk} target="_blank" rel="noopener noreferrer"
-            className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-colors">
-            APK <FiExternalLink size={12}/>
-          </a>
-        )}
-        <a href={project.github} target="_blank" rel="noopener noreferrer"
-          className="text-gray-400 hover:text-gray-300 flex items-center gap-1 transition-colors">
-          GitHub <FiExternalLink size={12}/>
-        </a>
+        </div>
       </div>
-    </div>
+    </SpotlightCard>
   </motion.div>
 );
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-16 md:py-24">
+    <section id="projects" className="py-16 md:py-24 relative">
       <div className="max-w-6xl mx-auto px-5 md:px-6">
 
         {/* Heading */}
-        <div className="mb-10 md:mb-14">
+        <div className="mb-10 md:mb-14 text-center md:text-left">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-gray-100 mb-3"
+            className="text-3xl md:text-4xl font-bold text-white mb-3"
           >
-            Projects
+            Featured <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-300 bg-clip-text text-transparent">Projects</span>
           </motion.h2>
-          <p className="text-gray-500 text-[14px] md:text-base">Some of the things I've built</p>
+          <p className="text-gray-400 text-[14px] md:text-base">Real-world applications and responsive mobile/web tools built by me</p>
         </div>
 
         {/* Web Projects */}
         <div className="mb-12">
-          <h3 className="text-lg md:text-xl text-gray-300 font-medium mb-6">Web Projects</h3>
+          <h3 className="text-lg md:text-xl text-gray-200 font-semibold mb-6 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-indigo-400" />
+            Web Applications
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {webProjects.map((project, i) => (
               <ProjectCard key={i} project={project} index={i} />
@@ -137,7 +147,10 @@ const Projects = () => {
 
         {/* App Projects */}
         <div>
-          <h3 className="text-lg md:text-xl text-gray-300 font-medium mb-6">Mobile Apps</h3>
+          <h3 className="text-lg md:text-xl text-gray-200 font-semibold mb-6 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-sky-400" />
+            Mobile Applications
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {appProjects.map((project, i) => (
               <ProjectCard key={i} project={project} index={i + webProjects.length} />

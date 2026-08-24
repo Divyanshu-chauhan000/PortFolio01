@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
+import SpotlightCard from "../components/SpotlightCard";
 
 const skills = ["JavaScript", "React.js", "Node.js", "MongoDB", "Express.js", "REST APIs", "Git & GitHub", "React Native"];
 
@@ -28,10 +29,10 @@ const About = () => {
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
           >
-            <motion.p variants={item} className="text-cyan-400 text-sm font-medium mb-3">About Me</motion.p>
+            <motion.p variants={item} className="text-indigo-400 text-xs font-mono tracking-wider uppercase mb-3">About Me</motion.p>
             
-            <motion.h2 variants={item} className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-100 mb-6">
-              Full Stack <span className="text-cyan-400">Developer</span>
+            <motion.h2 variants={item} className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">
+              Full Stack <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-300 bg-clip-text text-transparent">Engineer</span>
             </motion.h2>
 
             <motion.p variants={item} className="text-gray-400 mb-5 leading-relaxed text-[14px] md:text-base">
@@ -44,34 +45,31 @@ const About = () => {
 
             <motion.div variants={item} className='flex flex-col sm:flex-row gap-3 justify-center md:justify-start'>
               <a href="/resume"
-                className="px-6 py-3 rounded-lg bg-cyan-500 text-black font-medium hover:bg-cyan-400 active:scale-[0.985] transition text-[14px] text-center">
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 text-white font-semibold hover:from-indigo-400 hover:to-sky-400 shadow-lg shadow-indigo-500/25 active:scale-[0.985] transition text-[14px] text-center">
                 Download Resume
               </a>
               <NavLink to="/projects">
-                <button className="px-6 py-3 rounded-lg border border-gray-600 text-gray-300 font-medium hover:bg-gray-900 hover:border-gray-500 active:scale-[0.985] transition text-[14px]">
+                <button className="px-6 py-3 rounded-xl bg-[#0e1322] border border-indigo-500/30 text-gray-200 font-medium hover:bg-indigo-500/10 hover:border-indigo-400 active:scale-[0.985] transition text-[14px]">
                   View Projects
                 </button>
               </NavLink>
             </motion.div>
           </motion.div>
 
-          {/* Right - Skills Grid (static) */}
+          {/* Right - Skills Grid with Spotlight */}
           <motion.div 
-            className="grid grid-cols-2 gap-3"
+            className="grid grid-cols-2 gap-3.5"
             variants={container}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-40px" }}
           >
             {skills.map((skill, index) => (
-              <motion.div 
-                key={index}
-                variants={item}
-                whileHover={{ scale: 1.02, borderColor: "rgba(103,232,249,0.35)" }}
-                className="p-4 md:p-5 rounded-xl bg-gray-900/80 border border-gray-800 hover:border-cyan-500/30 transition-all text-center md:text-left active:scale-[0.985]"
-              >
-                <div className="text-gray-200 font-medium text-[14px] md:text-base">{skill}</div>
-                <div className="h-0.5 w-8 bg-gradient-to-r from-cyan-500 to-blue-500 rounded mt-2 mx-auto md:mx-0" />
+              <motion.div key={index} variants={item}>
+                <SpotlightCard className="p-4 md:p-5 text-center md:text-left">
+                  <div className="text-gray-200 font-semibold text-[14px] md:text-base">{skill}</div>
+                  <div className="h-0.5 w-8 bg-gradient-to-r from-indigo-500 to-sky-400 rounded mt-2.5 mx-auto md:mx-0" />
+                </SpotlightCard>
               </motion.div>
             ))}
           </motion.div>

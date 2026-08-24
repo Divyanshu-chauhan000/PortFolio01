@@ -42,25 +42,25 @@ const TestimonialCard = ({ review, index }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ delay: Math.min(index * 0.05, 0.3) }}
-    className="bg-[#0a0f1c] border border-gray-800 rounded-2xl p-6 flex flex-col h-full hover:border-cyan-500/30 transition-colors group"
+    className="bg-[#0b0f1a]/95 border border-gray-800/90 rounded-2xl p-6 flex flex-col h-full hover:border-indigo-500/40 transition-all group shadow-xl shadow-black/40"
   >
     <div className="flex items-center mb-4">
       <StarRating rating={review.rating} size="text-xl md:text-2xl" />
     </div>
 
     <div className="flex-1">
-      <FaQuoteLeft className="text-cyan-500/60 mb-3" size={18} />
+      <FaQuoteLeft className="text-indigo-400/60 mb-3" size={18} />
       <p className="text-gray-300 text-[14px] leading-relaxed mb-6">
         "{review.review}"
       </p>
     </div>
 
-    <div className="flex items-center gap-3 pt-4 border-t border-gray-800">
-      <div className="w-10 h-10 rounded-full bg-gray-800 border border-gray-700 flex items-center justify-center text-cyan-400 flex-shrink-0">
+    <div className="flex items-center gap-3 pt-4 border-t border-gray-800/80">
+      <div className="w-10 h-10 rounded-full bg-[#111827] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
         <FaUserTie size={16} />
       </div>
       <div>
-        <p className="font-medium text-gray-100 text-sm">{review.name}</p>
+        <p className="font-medium text-white text-sm group-hover:text-indigo-300 transition-colors">{review.name}</p>
         <p className="text-gray-500 text-xs">
           {review.position}
           {review.project && ` • ${review.project}`}
@@ -230,7 +230,7 @@ const Testimonials = () => {
 
           <button
             onClick={openModal}
-            className="flex items-center gap-2 px-6 py-3 rounded-xl border border-cyan-500/40 text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-400 transition-all text-sm font-medium self-start md:self-auto"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10 hover:border-indigo-400 transition-all text-sm font-medium self-start md:self-auto"
           >
             <FaPaperPlane className="text-xs" />
             Share Your Feedback
@@ -241,7 +241,7 @@ const Testimonials = () => {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="bg-[#0a0f1c] border border-gray-800 rounded-2xl p-6 h-64 animate-pulse" />
+              <div key={i} className="bg-[#0b0f1a] border border-gray-800 rounded-2xl p-6 h-64 animate-pulse" />
             ))}
           </div>
         ) : (
@@ -261,13 +261,13 @@ const Testimonials = () => {
       {/* Review Submission Modal */}
       <AnimatePresence>
         {showModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 20 }}
               transition={{ type: "spring", bounce: 0.1, duration: 0.25 }}
-              className="bg-[#0a0f1c] border border-gray-800 rounded-2xl w-full max-w-lg overflow-hidden"
+              className="bg-[#0b0f1a] border border-indigo-500/30 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl shadow-black/80"
             >
               {/* Modal Header - Clean & Simple */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800">
@@ -292,7 +292,7 @@ const Testimonials = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your name"
                       required
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:outline-none transition-all"
+                      className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:outline-none transition-all"
                     />
                   </div>
                   <div>
@@ -304,7 +304,7 @@ const Testimonials = () => {
                       onChange={handleInputChange}
                       placeholder="Enter your email"
                       required
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:outline-none transition-all"
+                      className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -318,7 +318,7 @@ const Testimonials = () => {
                     value={form.position}
                     onChange={handleInputChange}
                     placeholder="e.g. Product Manager at XYZ"
-                    className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:outline-none transition-all"
+                    className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:outline-none transition-all"
                   />
                 </div>
 
@@ -332,7 +332,7 @@ const Testimonials = () => {
                       interactive={true}
                       size="text-3xl"
                     />
-                    <span className="text-cyan-400 font-medium text-sm">({form.rating}/5)</span>
+                    <span className="text-indigo-400 font-medium text-sm">({form.rating}/5)</span>
                   </div>
                 </div>
 
@@ -345,7 +345,7 @@ const Testimonials = () => {
                     value={form.project}
                     onChange={handleInputChange}
                     placeholder="e.g. Portfolio Generator"
-                    className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:outline-none transition-all"
+                    className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:outline-none transition-all"
                   />
                 </div>
 
@@ -359,7 +359,7 @@ const Testimonials = () => {
                     rows={5}
                     placeholder="Share your honest feedback about working with me..."
                     required
-                    className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-cyan-400 focus:outline-none transition-all resize-y min-h-[130px]"
+                    className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:outline-none transition-all resize-y min-h-[130px]"
                   />
                 </div>
 
@@ -367,7 +367,7 @@ const Testimonials = () => {
                 <button
                   type="submit"
                   disabled={submitStatus === "sending"}
-                  className="w-full flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 active:bg-cyan-600 text-black font-semibold py-3.5 rounded-2xl transition disabled:opacity-70 text-sm"
+                  className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-500 to-sky-500 hover:from-indigo-400 hover:to-sky-400 text-white font-semibold py-3.5 rounded-2xl transition disabled:opacity-70 text-sm shadow-lg shadow-indigo-500/25"
                 >
                   {submitStatus === "sending" ? (
                     "Submitting..."

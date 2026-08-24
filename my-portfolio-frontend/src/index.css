@@ -2,48 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Modern portfolio base styles */
+/* Executive-grade typography & smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-feature-settings: "ss02", "ss03";
+  font-feature-settings: "ss02", "ss03", "cv02", "cv03", "cv04", "cv11";
+  background-color: #06080e;
+  color: #f1f5f9;
+  overflow-x: hidden;
 }
 
-/* Nice subtle selection */
+/* Subtle executive indigo selection */
 ::selection {
-  background-color: #164e63;
-  color: #e0f2fe;
+  background-color: rgba(99, 102, 241, 0.35);
+  color: #e0e7ff;
 }
 
-/* Card & interactive polish */
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06080e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2538;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+/* Interactive Card Polish */
 .card-hover {
-  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), 
-              box-shadow 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), 
+              box-shadow 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 0.25s ease;
 }
 
 .card-hover:hover {
   transform: translateY(-4px);
 }
 
-/* Global background - subtle graph style like the Hero
-   - Dots matching Hero's pattern (visible but soft)
-   - Very faint lines for light graph paper feel
-   - Enough visibility that you can see the texture ("kuchh dikhna chahiye"), but not distracting from content
-*/
+/* Global Canvas Background - Deep Slate with soft micro-grid & ambient depth */
 .bg-graph {
-  background-color: #000000;
+  background-color: #06080e;
   background-image: 
-    /* Dots like Hero - clearly visible at low opacity */
-    radial-gradient(rgba(31, 41, 55, 0.38) 0.6px, transparent 1px),
-    /* Soft graph lines (horizontal) */
-    linear-gradient(rgba(31, 41, 55, 0.09) 1px, transparent 1px),
-    /* Soft graph lines (vertical) */
-    linear-gradient(90deg, rgba(31, 41, 55, 0.09) 1px, transparent 1px);
+    radial-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
   background-size: 
-    5px 5px,      /* slightly more spacing */
-    60px 60px,    /* larger grid for more spacing */
-    60px 60px;    /* larger grid for more spacing */
+    28px 28px,
+    56px 56px,
+    56px 56px;
   background-position: 0 0, 0 0, 0 0;
 }
+
+/* Aurora & Glow Utilities */
+.aurora-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.12), rgba(56, 189, 248, 0.05) 40%, transparent 70%);
+}
+
+.glass-panel {
+  background: rgba(13, 18, 30, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+

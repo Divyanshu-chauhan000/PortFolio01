@@ -112,7 +112,7 @@ const CustomCursor = () => {
             border-r-[4px] border-r-transparent 
             border-b-[5px] border-b-white" />
           {/* Small accent dot at tip */}
-          <div className="absolute left-1/2 top-[8px] w-[3px] h-[3px] -translate-x-1/2 bg-cyan-400 rounded-full" />
+          <div className="absolute left-1/2 top-[8px] w-[3px] h-[3px] -translate-x-1/2 bg-indigo-400 rounded-full" />
         </div>
       </motion.div>
 
@@ -140,17 +140,17 @@ const CustomCursor = () => {
         <div 
           className={`w-[14px] h-[14px] rounded-full border transition-colors duration-200
             ${isHovering 
-              ? 'border-cyan-400 bg-cyan-400/10' 
-              : 'border-cyan-400/70 bg-transparent'
+              ? 'border-indigo-400 bg-indigo-400/15' 
+              : 'border-indigo-400/70 bg-transparent'
             }`}
         />
         {/* Inner subtle dot in bubble */}
-        <div className="absolute top-1/2 left-1/2 w-[4px] h-[4px] -translate-x-1/2 -translate-y-1/2 bg-cyan-400/80 rounded-full" />
+        <div className="absolute top-1/2 left-1/2 w-[4px] h-[4px] -translate-x-1/2 -translate-y-1/2 bg-indigo-400/90 rounded-full" />
       </motion.div>
 
       {/* Optional: small trailing ring for extra modern feel (very subtle) */}
       <motion.div
-        className="fixed top-0 left-0 z-[99997] pointer-events-none rounded-full border border-white/30"
+        className="fixed top-0 left-0 z-[99997] pointer-events-none rounded-full border border-indigo-500/20"
         style={{
           x: mainX - 18,
           y: mainY - 18,
