@@ -1,9 +1,8 @@
 import React from "react";
 import { FaGithub, FaInstagram } from "react-icons/fa";
 import { CiLinkedin } from "react-icons/ci";
-import { motion } from "framer-motion";
 
-const footerLinks = ["Home", "About", "Skills", "Projects", "Contact"];
+const footerLinks = ["Home", "About", "Experience", "Skills", "Projects", "Contact"];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -17,7 +16,7 @@ const Footer = () => {
             <a href="#home" className="text-xl font-bold text-white hover:text-indigo-400 transition-colors flex items-center gap-0.5">
               Divyanshu Chauhan<span className="text-indigo-400 font-bold">.</span>
             </a>
-            <p className="text-gray-400 text-sm mt-1">Full Stack Engineer</p>
+            <p className="text-gray-400 text-sm mt-1">Full-stack developer</p>
           </div>
 
           {/* Center - Navigation Links */}
@@ -40,16 +39,15 @@ const Footer = () => {
               { icon: <CiLinkedin />, href: "https://www.linkedin.com/in/divyanshu-chauhan-bb08a3291/", color: "hover:text-sky-400 hover:border-sky-400/50" },
               { icon: <FaGithub />, href: "https://github.com/Divyanshu-chauhan000", color: "hover:text-white hover:border-white/50" },
             ].map((s, i) => (
-              <motion.a
+              <a
                 key={i}
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -2, scale: 1.1 }}
-                className={`w-9 h-9 flex items-center justify-center rounded-lg bg-[#0e1322] border border-gray-800 text-gray-400 ${s.color} transition-all duration-300`}
+                className={`text-gray-500 ${s.color} transition-colors duration-300`}
               >
                 {s.icon}
-              </motion.a>
+              </a>
             ))}
           </div>
         </div>

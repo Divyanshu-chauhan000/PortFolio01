@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import React, { useContext, useState } from "react";
+import { NavLink } from "react-router-dom";
 import { HiMenu, HiX } from "react-icons/hi";
-import { motion, AnimatePresence } from "framer-motion";
+import { FiMoon, FiSun } from "react-icons/fi";
+import { ThemeContext } from "../context/themeContext";
 
 const navItems = [
   { name: "Home", to: "/" },
   { name: "About", to: "/about" },
+  { name: "Experience", to: "/#experience" },
   { name: "Skills", to: "/skills" },
   { name: "Projects", to: "/projects" },
   { name: "Contact", to: "/contact" },
@@ -13,155 +15,95 @@ const navItems = [
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
+  const themeContext = useContext(ThemeContext);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  if (!themeContext) {
+    throw new Error("Navbar must be rendered within a ThemeProvider");
+  }
 
-  // Animated active indicator (pill)
-  const ActiveLink = ({ to, children }) => {
-    const isActive = location.pathname === to;
-    return (
-      <NavLink 
-        to={to} 
-        className="relative px-5 py-2 text-[13px] font-medium transition-colors z-10"
-      >
-        {({ isActive: active }) => (
-          <>
-            <span className={`relative z-20 ${active ? "text-white" : "text-gray-400 hover:text-gray-200"}`}>
-              {children}
-            </span>
-            {active && (
-              <motion.div 
-                layoutId="nav-pill"
-                className="absolute inset-0 bg-indigo-500/20 border border-indigo-500/30 rounded-full z-10"
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              />
-            )}
-          </>
-        )}
-      </NavLink>
-    );
-  };
+  const { theme, toggleTheme } = themeContext;
 
   return (
-    <div className="fixed top-0 left-0 w-full z-50 flex justify-center pt-4 md:pt-6 px-4 pointer-events-none">
-      {/* Floating Navbar Container */}
-      <motion.nav 
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className={`pointer-events-auto flex items-center justify-between px-4 md:px-6 h-[60px] md:h-[64px] rounded-full transition-all duration-300 w-full max-w-5xl ${
-          isScrolled 
-            ? "bg-[#06080e]/80 backdrop-blur-xl border border-indigo-500/20 shadow-[0_8px_32px_rgba(0,0,0,0.4)] shadow-indigo-500/10" 
-            : "bg-[#06080e]/50 backdrop-blur-md border border-gray-800/50"
-        }`}
-      >
-        {/* Logo */}
-        <NavLink to="/" className="text-lg font-extrabold text-white tracking-tight flex items-center gap-0.5 z-20">
-          Divyanshu<span className="text-indigo-500 font-black">.</span>
+    <header className="site-header fixed inset-x-0 top-0 z-50">
+      <nav className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-5 px-5 md:px-8">
+        <NavLink
+          to="/"
+          className="shrink-0 text-[15px] font-semibold tracking-tight text-[var(--text)]"
+          onClick={() => setIsMenuOpen(false)}
+        >
+          Divyanshu Chauhan
         </NavLink>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center bg-[#0a0f1c]/50 p-1 rounded-full border border-gray-800/50">
+        <div className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
-            <ActiveLink key={item.name} to={item.to}>
+            <NavLink
+              key={item.name}
+              to={item.to}
+              className={({ isActive }) =>
+                `site-nav-link text-[13px] ${isActive ? "font-semibold" : "font-medium"}`
+              }
+            >
               {item.name}
-            </ActiveLink>
+            </NavLink>
           ))}
         </div>
 
-        {/* Action Button & Mobile Toggle */}
-        <div className="flex items-center gap-3 z-20">
-          <NavLink to="/resume" className="hidden sm:block">
-            <motion.button 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-5 py-2 text-[13px] font-semibold text-white bg-gradient-to-r from-indigo-500 to-sky-500 rounded-full hover:shadow-lg hover:shadow-indigo-500/25 transition-all"
-            >
-              Resume
-            </motion.button>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            aria-pressed={theme === "dark"}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            className="theme-toggle flex h-9 w-9 items-center justify-center rounded-md"
+          >
+            {theme === "light" ? <FiMoon size={16} /> : <FiSun size={16} />}
+          </button>
+
+          <NavLink to="/resume" className="button-primary resume-desktop min-h-9 rounded-md px-4 py-2 text-[13px]">
+            Resume
           </NavLink>
 
-          <button 
-            className="md:hidden text-gray-300 p-2 hover:text-indigo-400 transition bg-gray-800/40 rounded-full border border-gray-700/50" 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          <button
+            type="button"
+            className="theme-toggle flex h-9 w-9 items-center justify-center rounded-md md:hidden"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((open) => !open)}
           >
-            {isMenuOpen ? <HiX size={20}/> : <HiMenu size={20}/>}
+            {isMenuOpen ? <HiX size={19} /> : <HiMenu size={19} />}
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Fullscreen Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div 
-            className="fixed inset-0 z-40 bg-[#06080e]/95 backdrop-blur-2xl md:hidden pointer-events-auto flex flex-col items-center justify-center"
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(20px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="absolute top-6 right-6">
-              <button 
+      {isMenuOpen && (
+        <div className="mobile-menu absolute inset-x-0 top-full border-t px-5 py-4 shadow-lg md:hidden">
+          <div className="mx-auto flex max-w-6xl flex-col">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.name}
+                to={item.to}
                 onClick={() => setIsMenuOpen(false)}
-                className="p-3 text-gray-400 hover:text-white bg-gray-800/40 rounded-full border border-gray-700/50"
+                className={({ isActive }) =>
+                  `site-nav-link border-b border-[var(--border)] py-3 text-sm last:border-0 ${
+                    isActive ? "font-semibold" : "font-medium"
+                  }`
+                }
               >
-                <HiX size={24} />
-              </button>
-            </div>
-
-            <motion.div 
-              className="flex flex-col items-center gap-6"
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300, delay: 0.1 }}
+                {item.name}
+              </NavLink>
+            ))}
+            <NavLink
+              to="/resume"
+              onClick={() => setIsMenuOpen(false)}
+              className="button-primary mt-4 w-full"
             >
-              {navItems.map((item, i) => (
-                <motion.div
-                  key={item.name}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: 0.15 + i * 0.05 }}
-                >
-                  <NavLink 
-                    to={item.to} 
-                    onClick={() => setIsMenuOpen(false)}
-                    className={({ isActive }) => 
-                      `text-3xl font-bold tracking-tight transition-colors ${
-                        isActive ? "text-indigo-400" : "text-gray-300 hover:text-white"
-                      }`
-                    }
-                  >
-                    {item.name}
-                  </NavLink>
-                </motion.div>
-              ))}
-              
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="mt-4"
-              >
-                <NavLink to="/resume" onClick={() => setIsMenuOpen(false)}>
-                  <button className="px-8 py-3 text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 to-sky-500 rounded-full shadow-lg shadow-indigo-500/25">
-                    Download Resume
-                  </button>
-                </NavLink>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+              Resume
+            </NavLink>
+          </div>
+        </div>
+      )}
+    </header>
   );
 };
 

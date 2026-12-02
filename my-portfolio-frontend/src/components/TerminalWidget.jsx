@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaTerminal, FaCode, FaCheck, FaCopy } from "react-icons/fa";
-import { VscJson, VscTerminalBash } from "react-icons/vsc";
+import { FaTerminal, FaCheck, FaCopy } from "react-icons/fa";
+import { VscJson } from "react-icons/vsc";
 import { SiTypescript } from "react-icons/si";
 
 const tabs = [
@@ -15,7 +15,7 @@ const tabs = [
   "status": "Available for Hire 🟢",
   "location": "India 🇮🇳",
   "education": "Computer Science & Engineering",
-  "passion": "Building Scalable & Delightful Web Apps"
+  "focus": "Web applications and APIs"
 }`,
   },
   {
@@ -25,21 +25,21 @@ const tabs = [
     content: `interface TechStack {
   frontend: ["React.js", "React Native", "Tailwind CSS", "ES6+"];
   backend: ["Node.js", "Express.js", "RESTful APIs", "JWT"];
-  database: ["MongoDB", "Mongoose", "Indexing"];
+  database: ["MySQL", "MongoDB", "Mongoose", "Indexing"];
   languages: ["JavaScript", "C / C++", "Python"];
   deployment: ["Vercel", "Render", "Git / GitHub"];
 }`,
   },
   {
-    id: "mission",
-    name: "mission.sh",
-    icon: <VscTerminalBash className="text-emerald-400" />,
-    content: `#!/usr/bin/env bash
-# Execute developer workflow
-git checkout -b feature/world-class-product
-npm run test:fast && npm run build
-echo "🚀 Delivering high-performance software."
-curl -X POST https://portfolio.api/hire --data "candidate=divyanshu"`,
+    id: "projects",
+    name: "projects.json",
+    icon: <VscJson className="text-emerald-400" />,
+    content: `{
+  "featuredProjects": [
+    { "name": "ERP Portal", "stack": "React, Node.js, SQL" },
+    { "name": "Portfolio Generator", "stack": "React" }
+  ]
+}`,
   },
 ];
 
@@ -128,7 +128,7 @@ const TerminalWidget = () => {
                   </span>
                   <span className="table-cell">
                     {/* Basic syntax highlight for key strings */}
-                    {line.includes('"developer"') || line.includes('"role"') || line.includes('"status"') || line.includes('"location"') || line.includes('frontend:') || line.includes('backend:') ? (
+                    {line.includes('"developer"') || line.includes('"role"') || line.includes('"status"') || line.includes('"location"') || line.includes('"featuredProjects"') || line.includes('frontend:') || line.includes('backend:') ? (
                       <span className="text-amber-300">{line}</span>
                     ) : line.startsWith("#") ? (
                       <span className="text-gray-500 italic">{line}</span>
@@ -151,7 +151,7 @@ const TerminalWidget = () => {
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           LF UTF-8 • React 19 Engine
         </span>
-        <span className="text-amber-400/80 font-mono">100% Type-Safe</span>
+        <span className="text-amber-400/80 font-mono">Project Stack</span>
       </div>
     </div>
   );

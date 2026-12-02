@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaClock, FaPaperPlane } from "react-icons/fa";
-import { motion } from "framer-motion";
 
 // Use environment variable for backend URL (works for both local + production)
 const API_BASE = import.meta.env.VITE_API_URL || "https://portfolio-68re.onrender.com";
@@ -66,56 +65,55 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16 md:py-20 relative">
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[180px] pointer-events-none"></div>
-
+    <section id="contact" className="relative py-10 md:py-12">
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         {/* Heading */}
         <div className="text-center mb-12">
-          <motion.h2 
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-400 via-sky-300 to-emerald-300 bg-clip-text text-transparent mb-4"
+          <h2
+            className="section-title mb-4"
           >
-            Get In Touch
-          </motion.h2>
-          <p className="text-gray-400 max-w-xl mx-auto text-sm sm:text-base">
-            Have a project in mind or want to collaborate? Let's build something great together.
+            Get in touch
+          </h2>
+          <p className="section-copy mx-auto max-w-xl text-sm sm:text-base">
+            For full-time roles, freelance work, or collaboration, send me a message.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
           {/* Left - Contact Info */}
           <div className="space-y-8">
-            <h3 className="text-2xl font-semibold text-white mb-6">
-              Let's build something <span className="text-indigo-400">great</span> together
-            </h3>
+            <h3 className="mb-6 text-2xl font-semibold text-white">Contact details</h3>
 
             <div className="space-y-5">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0e1424] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
+                <div className="w-6 h-6 flex items-center justify-center text-indigo-500 flex-shrink-0">
                   <FaPhone />
                 </div>
                 <div>
                   <h4 className="font-medium text-gray-200 mb-1">Phone</h4>
-                  <p className="text-gray-400 text-sm">+91 9720619887</p>
+                  <a className="text-gray-400 text-sm" href="tel:+919720619887">
+                    +91 9720619887
+                  </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0e1424] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
+                <div className="w-6 h-6 flex items-center justify-center text-indigo-500 flex-shrink-0">
                   <FaEnvelope />
                 </div>
                 <div>
                   <h4 className="font-medium text-gray-200 mb-1">Email</h4>
-                  <p className="text-gray-400 text-sm">chauhandivyanshu2026@gmail.com</p>
+                  <a
+                    className="text-gray-400 text-sm"
+                    href="mailto:divyanshuchauhan2027@gmail.com"
+                  >
+                    divyanshuchauhan2027@gmail.com
+                  </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0e1424] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
+                <div className="w-6 h-6 flex items-center justify-center text-indigo-500 flex-shrink-0">
                   <FaMapMarkerAlt />
                 </div>
                 <div>
@@ -126,7 +124,7 @@ const Contact = () => {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#0e1424] border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
+                <div className="w-6 h-6 flex items-center justify-center text-indigo-500 flex-shrink-0">
                   <FaClock />
                 </div>
                 <div>
@@ -144,12 +142,8 @@ const Contact = () => {
           </div>
 
           {/* Right - Contact Form */}
-          <motion.div 
-            className="bg-[#0b0f1a]/95 border border-gray-800/90 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
+            className="border-t border-gray-700 pt-6 sm:pt-8"
           >
             <h3 className="text-lg font-semibold text-white mb-6">Send a message</h3>
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -164,7 +158,7 @@ const Contact = () => {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
                   required
-                  className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-500/50 focus:outline-none transition-all"
+                  className="form-control w-full rounded-md px-4 py-3 text-sm transition-all"
                 />
               </div>
 
@@ -179,7 +173,7 @@ const Contact = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-500/50 focus:outline-none transition-all"
+                  className="form-control w-full rounded-md px-4 py-3 text-sm transition-all"
                 />
               </div>
 
@@ -194,16 +188,14 @@ const Contact = () => {
                   placeholder="Tell me about your project or opportunity..."
                   required
                   rows={4}
-                  className="w-full bg-[#111827] border border-gray-700 rounded-xl px-4 py-3 text-gray-100 text-sm placeholder:text-gray-500 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-500/50 focus:outline-none transition-all resize-none"
+                  className="form-control w-full resize-none rounded-md px-4 py-3 text-sm transition-all"
                 />
               </div>
 
-              <motion.button
+              <button
                 type="submit"
                 disabled={status === "sending"}
-                whileHover={{ scale: status === "sending" ? 1 : 1.005 }}
-                whileTap={{ scale: 0.985 }}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 text-white font-semibold shadow-lg shadow-indigo-500/25 hover:from-indigo-400 hover:to-sky-400 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
+                className="button-primary w-full disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
               >
                 {status === "sending" ? (
                   <>
@@ -216,7 +208,7 @@ const Contact = () => {
                     Send Message
                   </>
                 )}
-              </motion.button>
+              </button>
 
               {status === "sending" && (
                 <p className="text-center text-[12px] text-gray-500 -mt-2">
@@ -226,9 +218,7 @@ const Contact = () => {
 
               {/* Success / Error Message */}
               {responseMsg && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
+                <div
                   className={`text-sm px-4 py-3 rounded-lg border ${
                     status === "success"
                       ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
@@ -244,10 +234,10 @@ const Contact = () => {
                       Send another
                     </button>
                   )}
-                </motion.div>
+                </div>
               )}
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
